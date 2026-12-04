@@ -1,0 +1,6 @@
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+.angular/
