@@ -4,3 +4,5 @@ dist/
 !.env.example
 coverage/
 .angular/
+**/node_modules/
+node_modules/

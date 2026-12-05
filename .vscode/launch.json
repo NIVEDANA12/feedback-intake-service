@@ -1,4 +1,3 @@
-
 {
   "version": "0.2.0",
   "configurations": [
@@ -18,6 +17,21 @@
         "ts"
       ],
       "cwd": "${workspaceFolder}/backend",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Feedback Service",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--import=tsx",
+        "src/index.ts"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal",
       "skipFiles": [
         "<node_internals>/**"
       ]
