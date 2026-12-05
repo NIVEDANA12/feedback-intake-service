@@ -8,15 +8,17 @@ import {
   type AIExtraction,
 } from "../schemas/feedback.schema.js";
 
-// Initialize Groq client
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
+type GroqClient = Pick<Groq, "chat">;
 
 // Extract structured information from feedback
 export async function extractFeedback(
-  feedbackText: string
+  feedbackText: string,
+  client?: GroqClient
 ): Promise<AIExtraction> {
+
+  const groqClient = client ?? new Groq({
+  apiKey: process.env.GROQ_API_KEY,
+});
 
   if (!process.env.GROQ_API_KEY) {
     throw new Error("GROQ_API_KEY is not configured");
@@ -28,7 +30,7 @@ export async function extractFeedback(
 
   console.log("Starting Groq AI extraction...");
 
-  const completion = await groq.chat.completions.create({
+  const completion = await groqClient.chat.completions.create({
     model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
 
     temperature: 0,
