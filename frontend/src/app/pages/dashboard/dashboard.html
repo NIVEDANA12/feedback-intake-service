@@ -1,0 +1,75 @@
+<div class="dashboard">
+  <h1>Feedback Dashboard</h1>
+  <p class="subtitle">Overview of submitted feedback</p>
+
+  <!-- Status summary -->
+  <div class="summary-cards">
+    <div class="card">
+      <h3>Total Records</h3>
+      <p>{{ totalRecords }}</p>
+    </div>
+
+    <div class="card new">
+      <h3>New</h3>
+      <p>{{ getStatusCount('new') }}</p>
+    </div>
+
+    <div class="card triaged">
+      <h3>Triaged</h3>
+      <p>{{ getStatusCount('triaged') }}</p>
+    </div>
+
+    <div class="card resolved">
+      <h3>Resolved</h3>
+      <p>{{ getStatusCount('resolved') }}</p>
+    </div>
+  </div>
+
+  <!-- Feedback records -->
+  <div class="records-section">
+    <h2>All Feedback Records</h2>
+    <p>Debug feedback count: {{ feedbacks.length }}</p>
+    @if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+    } @else if (feedbacks.length === 0) {
+    <p>No feedback records found.</p>
+    } @else {
+    <div class="feedback-list">
+      @for (feedback of feedbacks; track feedback.id) {
+      <div class="feedback-item">
+        <h3>{{ feedback.summary }}</h3>
+
+        <p>Category: {{ feedback.category }}</p>
+        <p>Severity: {{ feedback.severity }}</p>
+        <p>Sentiment: {{ feedback.sentiment }}</p>
+        <p>Suggested Action: {{ feedback.suggestedAction }}</p>
+
+        <select
+  class="status-select"
+  [value]="feedback.status"
+  [disabled]="updatingFeedbackId === feedback.id"
+  (change)="updateStatus(feedback.id, $any($event.target).value)"
+>
+  <option value="new">New</option>
+  <option value="triaged">Triaged</option>
+  <option value="resolved">Resolved</option>
+</select>
+
+<span
+  class="status"
+  [class.new-status]="feedback.status === 'new'"
+  [class.triaged-status]="feedback.status === 'triaged'"
+  [class.resolved-status]="feedback.status === 'resolved'"
+>
+  {{ feedback.status }}
+</span>
+
+        @if (updatingFeedbackId === feedback.id) {
+        <small>Updating...</small>
+        }
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>
