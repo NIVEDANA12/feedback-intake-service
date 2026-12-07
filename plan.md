@@ -10,9 +10,9 @@ Layer	                          Technology
 Frontend	                      Angular
 Backend	                          Node.js + Express
 Programming Language	          TypeScript
-AI Integration	                  OpenAI API
+AI Integration	                  Groq API
 Validation	                      Zod
-Testing	                          Mocha and Chai
+Testing	                          Mocha and Chai for Backend and Jest for infrastructure test
 Storage	                          In-memory Map
 
 3. Scope
