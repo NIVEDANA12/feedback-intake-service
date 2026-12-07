@@ -40,31 +40,31 @@ Out of Scope
 
 
 4. Acceptance Criteria
-Scenario 1: Valid feedback submission produces a conforming record
+```gherkin
+Feature: Feedback Submission
 
-Given a user submits valid feedback text
-And the AI model returns valid structured content
-When the user submits the feedback
-Then the backend should validate the AI response using Zod
-And generate a unique feedback ID
-And generate a submission timestamp
-And assign the default status as "new"
-And create a valid FeedbackRecord
-And store the record in memory
-And return the created feedback record successfully.
+  Scenario: Valid feedback submission produces a conforming record
+    Given valid feedback text is provided
+    And the AI model returns valid structured content
+    When the user submits the feedback
+    Then the backend should validate the AI response using Zod
+    And generate a unique feedback ID
+    And generate a submission timestamp
+    And assign the default status as "new"
+    And create a valid FeedbackRecord
+    And store the record in memory
+    And return the created feedback record successfully
 
-
-Scenario 2: AI returns invalid structured content
-Given a user submits valid feedback text
-And the AI model returns structured content that does not satisfy the Zod schema
-When the user submits the feedback
-Then the backend should reject the invalid AI response
-And should not store an invalid feedback record
-And return an appropriate error response
-And the Angular application should display a meaningful error message
-And preserve the original feedback text so the user can retry.
-
-
+  Scenario: AI returns invalid structured content
+    Given valid feedback text is provided
+    And the AI model returns structured content that does not satisfy the Zod schema
+    When the user submits the feedback
+    Then the backend should reject the invalid AI response
+    And should not store an invalid feedback record
+    And return an appropriate error response
+    And the Angular application should display a meaningful error message
+    And preserve the original feedback text so the user can retry
+```
 
 5. Risks and Considerations
 •	The AI model may return invalid or incomplete structured content.
