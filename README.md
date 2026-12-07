@@ -70,6 +70,10 @@ The backend runs at:
 
 `http://localhost:3000`
 
+Run test :
+
+npm test
+
 ### 3. Run the Frontend
 
 Open another terminal:
